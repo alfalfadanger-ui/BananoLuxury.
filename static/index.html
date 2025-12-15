@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banano Luxury 💎 - Gestión de Joyeros</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #1e1e1e;
+            --bg-darker: #111;
+            --bg-card: #2b2b2b;
+            --gold: #FFD700;
+            --gold-dark: #b39700;
+            --text-light: #ffffff;
+            --danger: #550000;
+            --success: #004422;
+            --warning: #444433;
+            --info: #222266;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-dark);
+            color: var(--gold);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            flex: 1;
+        }
+
+        /* HEADER */
+        .header {
+            background: linear-gradient(135deg, var(--bg-darker) 0%, #333 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            text-align: center;
+            border: 2px solid var(--gold);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.2);
+        }
+
+        .header h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        /* BARRA SUPERIOR CON ESTADO Y BÚSQUEDA */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .status-bar {
+            background: var(--bg-card);
+            padding: 15px 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--gold);
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .search-container {
+            background: var(--bg-card);
+            padding: 15px 20px;
+            border-radius: 8px;
+            border: 1px solid var(--gold);
+            flex: 2;
+            min-width: 400px;
+            position: relative;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid var(--gold);
+            border-radius: 6px;
+            background: rgba(0, 0, 0, 0.3);
+            color: var(--gold);
+            font-size: 14px;
+        }
+
+        .search-box button {
+            background: var(--gold);
+            color: #000;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .search-box button:hover {
+            background: var(--gold-dark);
+            transform: translateY(-2px);
+        }
+
+        .search-suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: var(--bg-card);
+            border: 1px solid var(--gold);
+            border-radius: 6px;
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 1000;
+            display: none;
+        }
+
+        .suggestion-item {
+            padding: 10px 15px;
+            cursor: pointer;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+            transition: background 0.2s ease;
+        }
+
+        .suggestion-item:hover {
+            background: rgba(255, 215, 0, 0.1);
+        }
+
+        .suggestion-item:last-child {
+            border-bottom: none;
+        }
+
+        /* FORMULARIO */
+        .form-container {
+            background: var(--bg-card);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid var(--gold);
+            margin-bottom: 25px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: var(--gold);
+            font-size: 14px;
+        }
+
+        .form-group input, .form-group select {
+            padding: 12px;
+            border: 1px solid var(--gold);
+            border-radius: 6px;
+            background: rgba(0, 0, 0, 0.3);
+            color: var(--gold);
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            box-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        /* SECCIÓN DE CURSOS */
+        .cursos-section {
+            background: var(--bg-card);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--gold);
+            margin-bottom: 25px;
+        }
+
+        .cursos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .curso-card {
+            background: rgba(255, 215, 0, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid var(--gold);
+        }
+
+        .curso-card h4 {
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .curso-card.disabled {
+            opacity: 0.5;
+            background: rgba(128, 128, 128, 0.2);
+        }
+
+        .curso-info {
+            font-size: 12px;
+            color: #ccc;
+            margin-top: 8px;
+        }
+
+        /* BOTONES */
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 14px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            color: #000;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger) 0%, #770000 100%);
+            color: var(--gold);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success) 0%, #006633 100%);
+            color: var(--gold);
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, var(--warning) 0%, #666655 100%);
+            color: var(--gold);
+        }
+
+        .btn-info {
+            background: linear-gradient(135deg, var(--info) 0%, #333388 100%);
+            color: var(--gold);
+        }
+
+        /* TABLA */
+        .table-container {
+            background: var(--bg-card);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--gold);
+            overflow-x: auto;
+            margin-bottom: 25px;
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .table-header h2 {
+            color: var(--gold);
+            font-size: 1.5em;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        th, td {
+            padding: 12px 8px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        th {
+            background: rgba(255, 215, 0, 0.1);
+            font-weight: bold;
+            color: var(--gold);
+            font-size: 14px;
+        }
+
+        tr {
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        tr:hover {
+            background: rgba(255, 215, 0, 0.1);
+            transform: scale(1.01);
+        }
+
+        td {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        .acciones {
+            display: flex;
+            gap: 5px;
+        }
+
+        .btn-sm {
+            padding: 6px 10px;
+            font-size: 11px;
+            border-radius: 4px;
+            min-width: 60px;
+        }
+
+        .btn-xs {
+            padding: 4px 8px;
+            font-size: 10px;
+            border-radius: 3px;
+            min-width: 50px;
+        }
+
+        /* MODAL DE BÚSQUEDA AVANZADA */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            margin: 2% auto;
+            padding: 30px;
+            border-radius: 15px;
+            border: 3px solid var(--gold);
+            width: 95%;
+            max-width: 1200px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .close {
+            float: right;
+            font-size: 32px;
+            font-weight: bold;
+            cursor: pointer;
+            color: var(--gold);
+            background: none;
+            border: none;
+        }
+
+        .close:hover {
+            color: #fff;
+            transform: scale(1.1);
+        }
+
+        .search-filters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .filter-group label {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: var(--gold);
+        }
+
+        .filter-group input, .filter-group select {
+            padding: 12px;
+            border: 1px solid var(--gold);
+            border-radius: 6px;
+            background: rgba(0, 0, 0, 0.3);
+            color: var(--gold);
+            font-size: 14px;
+        }
+
+        .search-results {
+            margin-top: 25px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        /* ESTADOS */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            color: var(--gold);
+        }
+
+        .spinner {
+            border: 4px solid rgba(255, 215, 0, 0.3);
+            border-radius: 50%;
+            border-top: 4px solid var(--gold);
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* FOOTER */
+        .footer {
+            background: var(--bg-darker);
+            color: var(--gold);
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            border-top: 2px solid var(--gold);
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .top-bar {
+                flex-direction: column;
+            }
+            
+            .status-bar, .search-container {
+                min-width: 100%;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .buttons-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            table {
+                font-size: 12px;
+            }
+            
+            th, td {
+                padding: 8px 6px;
+            }
+            
+            .search-filters {
+                grid-template-columns: 1fr;
+            }
+            
+            .cursos-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .btn-sm, .btn-xs {
+                padding: 4px 6px;
+                font-size: 10px;
+                min-width: 45px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1>💎 BANANO LUXURY - Gestión de Joyeros</h1>
+            <p>Sistema web para administrar el personal de joyería</p>
+        </div>
+
+        <!-- BARRA SUPERIOR CON ESTADO Y BÚSQUEDA -->
+        <div class="top-bar">
+            <div class="status-bar">
+                <strong>Estado:</strong> <span id="statusText">Conectando al sistema...</span>
+            </div>
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="🔍 Buscar por nombre, ID, función, etc...">
+                    <button onclick="buscarRapido()">Buscar</button>
+                    <button onclick="abrirBusqueda()">Búsqueda Avanzada</button>
+                </div>
+                <div class="search-suggestions" id="searchSuggestions">
+                    <!-- Sugerencias aparecerán aquí -->
+                </div>
+            </div>
+        </div>
+
+        <!-- FORMULARIO -->
+        <div class="form-container">
+            <h2>📝 Datos del Joyero</h2>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="id">ID:</label>
+                    <input type="number" id="id" placeholder="Número único">
+                </div>
+                <div class="form-group">
+                    <label for="nombre">Nombre:</label>
+                    <input type="text" id="nombre" placeholder="Nombre del joyero">
+                </div>
+                <div class="form-group">
+                    <label for="apellido">Apellido:</label>
+                    <input type="text" id="apellido" placeholder="Apellido del joyero">
+                </div>
+                <div class="form-group">
+                    <label for="sexo">Sexo:</label>
+                    <select id="sexo">
+                        <option value="">Seleccionar...</option>
+                        <option value="Masculino">Masculino</option>
+                        <option value="Femenino">Femenino</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="edad">Edad:</label>
+                    <input type="number" id="edad" placeholder="Edad">
+                </div>
+                <div class="form-group">
+                    <label for="funcion">Función:</label>
+                    <select id="funcion">
+                        <option value="">Seleccionar...</option>
+                        <option value="Diseñador">Diseñador</option>
+                        <option value="Joyero">Joyero</option>
+                        <option value="Promotor">Promotor</option>
+                        <option value="Contador">Contador</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="fecha_ingreso">Fecha Ingreso:</label>
+                    <input type="date" id="fecha_ingreso">
+                </div>
+            </div>
+
+            <!-- SECCIÓN DE CURSOS -->
+            <div class="cursos-section" id="cursosSection" style="display: none;">
+                <h3>📚 Cursos de Capacitación</h3>
+                <p>Selecciona un curso para agregar al joyero (los cursos ya tomados aparecen deshabilitados):</p>
+                <div class="cursos-grid" id="cursosGrid">
+                    <!-- Los cursos se cargarán dinámicamente -->
+                </div>
+            </div>
+
+            <!-- BOTONES DE ACCIÓN -->
+            <div class="buttons-grid">
+                <button class="btn btn-primary" onclick="guardarJoyero()">
+                    💾 Guardar Joyero
+                </button>
+                <button class="btn btn-danger" onclick="eliminarJoyero()">
+                    🗑️ Eliminar Joyero
+                </button>
+                <button class="btn btn-success" onclick="actualizarJoyero()">
+                    🔄 Actualizar Joyero
+                </button>
+                <button class="btn btn-warning" onclick="limpiarFormulario()">
+                    🧹 Limpiar Campos
+                </button>
+            </div>
+        </div>
+
+        <!-- SECCIÓN DE CURSOS TOMADOS -->
+        <div class="cursos-section" id="cursosTomadosSection" style="display: none;">
+            <h3>🎓 Cursos Tomados</h3>
+            <div id="listaCursosTomados">
+                <!-- Los cursos tomados se cargarán aquí -->
+            </div>
+        </div>
+
+        <!-- TABLA DE JOYEROS -->
+        <div class="table-container">
+            <div class="table-header">
+                <h2>📊 Lista de Joyeros Registrados</h2>
+                <button class="btn btn-info" onclick="abrirBusqueda()">
+                    🔍 Búsqueda Avanzada
+                </button>
+            </div>
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Cargando datos...</p>
+            </div>
+            <table id="tablaJoyeros">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Apellido</th>
+                        <th>Sexo</th>
+                        <th>Edad</th>
+                        <th>Función</th>
+                        <th>Fecha Ingreso</th>
+                        <th>Antigüedad</th>
+                        <th>Cursos</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaBody">
+                    <!-- Los datos se cargarán aquí con JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        Elaborado por Osmar Gomez y Carlos D. Aguirre
+    </footer>
+
+    <!-- MODAL DE BÚSQUEDA AVANZADA -->
+    <div id="modalBusqueda" class="modal">
+        <div class="modal-content">
+            <button class="close" onclick="cerrarBusqueda()">&times;</button>
+            <h2>🔍 Búsqueda Avanzada de Joyeros</h2>
+            
+            <div class="search-filters">
+                <div class="filter-group">
+                    <label for="buscarId">ID:</label>
+                    <input type="number" id="buscarId" placeholder="Buscar por ID">
+                </div>
+                <div class="filter-group">
+                    <label for="buscarNombre">Nombre:</label>
+                    <input type="text" id="buscarNombre" placeholder="Buscar por nombre">
+                </div>
+                <div class="filter-group">
+                    <label for="buscarApellido">Apellido:</label>
+                    <input type="text" id="buscarApellido" placeholder="Buscar por apellido">
+                </div>
+                <div class="filter-group">
+                    <label for="buscarSexo">Sexo:</label>
+                    <select id="buscarSexo">
+                        <option value="">Todos</option>
+                        <option value="Masculino">Masculino</option>
+                        <option value="Femenino">Femenino</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="buscarFuncion">Función:</label>
+                    <select id="buscarFuncion">
+                        <option value="">Todas</option>
+                        <option value="Diseñador">Diseñador</option>
+                        <option value="Joyero">Joyero</option>
+                        <option value="Promotor">Promotor</option>
+                        <option value="Contador">Contador</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="buscarEdadMin">Edad Mínima:</label>
+                    <input type="number" id="buscarEdadMin" placeholder="Edad mínima">
+                </div>
+                <div class="filter-group">
+                    <label for="buscarEdadMax">Edad Máxima:</label>
+                    <input type="number" id="buscarEdadMax" placeholder="Edad máxima">
+                </div>
+                <div class="filter-group">
+                    <label for="buscarAntiguedadMin">Antigüedad Mínima (años):</label>
+                    <input type="number" id="buscarAntiguedadMin" placeholder="Años mínimos">
+                </div>
+            </div>
+
+            <div class="buttons-grid">
+                <button class="btn btn-primary" onclick="ejecutarBusqueda()">
+                    🔍 Ejecutar Búsqueda
+                </button>
+                <button class="btn btn-warning" onclick="limpiarBusqueda()">
+                    🧹 Limpiar Filtros
+                </button>
+                <button class="btn btn-info" onclick="descargarReporteCursos()">
+                    📊 Descargar Reporte de Cursos (PDF)
+                </button>
+            </div>
+
+            <div class="search-results">
+                <h3>Resultados de la Búsqueda: <span id="resultadosCount">0</span> joyeros encontrados</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Apellido</th>
+                            <th>Sexo</th>
+                            <th>Edad</th>
+                            <th>Función</th>
+                            <th>Fecha Ingreso</th>
+                            <th>Antigüedad</th>
+                            <th>Cursos</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultadosBody">
+                        <!-- Resultados de búsqueda aparecerán aquí -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Variables globales
+        let joyeros = [];
+        let joyeroSeleccionado = null;
+        let resultadosBusqueda = [];
+        let timeoutId = null;
+
+        // Cargar datos al iniciar
+        document.addEventListener('DOMContentLoaded', function() {
+            cargarJoyeros();
+            actualizarEstado();
+            
+            // Cargar cursos cuando cambia la función
+            document.getElementById('funcion').addEventListener('change', function() {
+                cargarCursosPorFuncion(this.value);
+            });
+
+            // Búsqueda en tiempo real
+            document.getElementById('searchInput').addEventListener('input', function(e) {
+                clearTimeout(timeoutId);
+                timeoutId = setTimeout(() => {
+                    if (e.target.value.length >= 2) {
+                        buscarSugerencias(e.target.value);
+                    } else {
+                        document.getElementById('searchSuggestions').style.display = 'none';
+                    }
+                }, 300);
+            });
+
+            // Ocultar sugerencias al hacer clic fuera
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.search-container')) {
+                    document.getElementById('searchSuggestions').style.display = 'none';
+                }
+            });
+        });
+
+        // Funciones principales
+        async function cargarJoyeros() {
+            mostrarLoading(true);
+            try {
+                const response = await fetch('/joyeros');
+                if (!response.ok) throw new Error('Error en la respuesta del servidor');
+                joyeros = await response.json();
+                actualizarTabla();
+                document.getElementById('statusText').textContent = `Sistema cargado - ${joyeros.length} joyeros registrados`;
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('statusText').textContent = 'Error al cargar datos';
+                // Datos de ejemplo para desarrollo
+                joyeros = [];
+            }
+            mostrarLoading(false);
+        }
+
+        function actualizarTabla() {
+            const tbody = document.getElementById('tablaBody');
+            tbody.innerHTML = '';
+
+            if (joyeros.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="9" style="text-align: center; padding: 20px;">
+                            No hay joyeros registrados. ¡Agrega el primero!
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            joyeros.forEach(joyero => {
+                const cursosCount = joyero.cursos_tomados ? joyero.cursos_tomados.length : 0;
+                const tr = document.createElement('tr');
+                tr.onclick = () => seleccionarJoyero(joyero.id);
+                tr.innerHTML = `
+                    <td>${joyero.id}</td>
+                    <td>${joyero.nombre}</td>
+                    <td>${joyero.apellido}</td>
+                    <td>${joyero.sexo}</td>
+                    <td>${joyero.edad}</td>
+                    <td>${joyero.funcion}</td>
+                    <td>${joyero.fecha_ingreso}</td>
+                    <td>${joyero.antiguedad || 0} años</td>
+                    <td>${cursosCount} cursos</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // BÚSQUEDA RÁPIDA CON AUTOCOMPLETADO
+        async function buscarSugerencias(termino) {
+            try {
+                const response = await fetch(`/buscar/todo/${encodeURIComponent(termino)}`);
+                const resultados = await response.json();
+                mostrarSugerencias(resultados, termino);
+            } catch (error) {
+                console.error('Error en búsqueda:', error);
+            }
+        }
+
+        function mostrarSugerencias(resultados, termino) {
+            const container = document.getElementById('searchSuggestions');
+            container.innerHTML = '';
+
+            if (resultados.length === 0) {
+                container.style.display = 'none';
+                return;
+            }
+
+            resultados.forEach(joyero => {
+                const item = document.createElement('div');
+                item.className = 'suggestion-item';
+                item.innerHTML = `
+                    <strong>${joyero.nombre} ${joyero.apellido}</strong> 
+                    - ID: ${joyero.id} - ${joyero.funcion} - ${joyero.antiguedad || 0} años
+                `;
+                item.onclick = () => {
+                    seleccionarJoyero(joyero.id);
+                    document.getElementById('searchInput').value = '';
+                    container.style.display = 'none';
+                };
+                container.appendChild(item);
+            });
+
+            container.style.display = 'block';
+        }
+
+        async function buscarRapido() {
+            const termino = document.getElementById('searchInput').value.trim();
+            if (!termino) {
+                cargarJoyeros();
+                return;
+            }
+
+            mostrarLoading(true);
+            try {
+                const response = await fetch(`/buscar/todo/${encodeURIComponent(termino)}`);
+                const resultados = await response.json();
+                
+                // Actualizar la tabla principal con los resultados
+                const tbody = document.getElementById('tablaBody');
+                tbody.innerHTML = '';
+
+                if (resultados.length === 0) {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="9" style="text-align: center; padding: 20px;">
+                                No se encontraron resultados para "${termino}"
+                            </td>
+                        </tr>
+                    `;
+                } else {
+                    resultados.forEach(joyero => {
+                        const cursosCount = joyero.cursos_tomados ? joyero.cursos_tomados.length : 0;
+                        const tr = document.createElement('tr');
+                        tr.onclick = () => seleccionarJoyero(joyero.id);
+                        tr.innerHTML = `
+                            <td>${joyero.id}</td>
+                            <td>${joyero.nombre}</td>
+                            <td>${joyero.apellido}</td>
+                            <td>${joyero.sexo}</td>
+                            <td>${joyero.edad}</td>
+                            <td>${joyero.funcion}</td>
+                            <td>${joyero.fecha_ingreso}</td>
+                            <td>${joyero.antiguedad || 0} años</td>
+                            <td>${cursosCount} cursos</td>
+                        `;
+                        tbody.appendChild(tr);
+                    });
+                }
+
+                document.getElementById('statusText').textContent = `Búsqueda: ${resultados.length} resultados para "${termino}"`;
+            } catch (error) {
+                console.error('Error en búsqueda:', error);
+                document.getElementById('statusText').textContent = 'Error en la búsqueda';
+            }
+            mostrarLoading(false);
+        }
+
+        async function cargarCursosPorFuncion(funcion) {
+            if (!funcion) {
+                document.getElementById('cursosSection').style.display = 'none';
+                return;
+            }
+
+            try {
+                const response = await fetch(`/cursos/${funcion}`);
+                const cursos = await response.json();
+                mostrarCursosDisponibles(cursos);
+                document.getElementById('cursosSection').style.display = 'block';
+            } catch (error) {
+                console.error('Error cargando cursos:', error);
+            }
+        }
+
+        function mostrarCursosDisponibles(cursos) {
+            const cursosGrid = document.getElementById('cursosGrid');
+            cursosGrid.innerHTML = '';
+
+            // Obtener cursos ya tomados por el joyero seleccionado
+            const cursosTomados = joyeroSeleccionado ? 
+                (joyeroSeleccionado.cursos_tomados || []).map(curso => curso.nombre_curso) : [];
+
+            cursos.forEach(curso => {
+                const yaTomado = cursosTomados.includes(curso);
+                const cursoCard = document.createElement('div');
+                cursoCard.className = `curso-card ${yaTomado ? 'disabled' : ''}`;
+                cursoCard.innerHTML = `
+                    <h4>${curso}</h4>
+                    <button 
+                        class="btn btn-primary btn-sm" 
+                        onclick="agregarCurso('${curso}')"
+                        ${yaTomado ? 'disabled' : ''}
+                    >
+                        ${yaTomado ? '✅ Ya Tomado' : '➕ Agregar Curso'}
+                    </button>
+                    ${yaTomado ? '<div class="curso-info">Este curso ya fue completado</div>' : ''}
+                `;
+                cursosGrid.appendChild(cursoCard);
+            });
+        }
+
+        function mostrarCursosTomados() {
+            const section = document.getElementById('cursosTomadosSection');
+            const lista = document.getElementById('listaCursosTomados');
+
+            if (!joyeroSeleccionado || !joyeroSeleccionado.cursos_tomados || joyeroSeleccionado.cursos_tomados.length === 0) {
+                section.style.display = 'none';
+                return;
+            }
+
+            lista.innerHTML = '';
+            joyeroSeleccionado.cursos_tomados.forEach(curso => {
+                const cursoDiv = document.createElement('div');
+                cursoDiv.className = 'curso-card';
+                cursoDiv.innerHTML = `
+                    <h4>${curso.nombre_curso}</h4>
+                    <div class="curso-info">
+                        <strong>Fecha de inicio:</strong> ${curso.fecha_inicio}<br>
+                        <strong>Estado:</strong> ${curso.completado ? '✅ Completado' : '⏳ En progreso'}
+                    </div>
+                    <button 
+                        class="btn btn-success btn-sm" 
+                        onclick="descargarCertificado(${joyeroSeleccionado.id}, '${curso.nombre_curso}')"
+                        ${!curso.completado ? 'disabled' : ''}
+                    >
+                        ${curso.completado ? '📄 Descargar Certificado' : '⏳ Certificado no disponible'}
+                    </button>
+                    ${!curso.completado ? '<div class="curso-info">Disponible 2 semanas después del inicio</div>' : ''}
+                `;
+                lista.appendChild(cursoDiv);
+            });
+
+            section.style.display = 'block';
+        }
+
+        async function agregarCurso(nombreCurso) {
+            if (!joyeroSeleccionado) {
+                alert('Primero selecciona un joyero');
+                return;
+            }
+
+            try {
+                const response = await fetch(`/joyeros/${joyeroSeleccionado.id}/cursos`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ nombre_curso: nombreCurso })
+                });
+
+                if (response.ok) {
+                    alert('✅ Curso agregado correctamente');
+                    // Recargar datos
+                    cargarJoyeros();
+                    // Recargar cursos del joyero seleccionado
+                    const joyeroActualizado = joyeros.find(j => j.id === joyeroSeleccionado.id);
+                    if (joyeroActualizado) {
+                        joyeroSeleccionado = joyeroActualizado;
+                        cargarCursosPorFuncion(joyeroSeleccionado.funcion);
+                        mostrarCursosTomados();
+                    }
+                } else {
+                    const error = await response.json();
+                    alert('❌ Error: ' + error.error);
+                }
+            } catch (error) {
+                alert('❌ Error de conexión');
+            }
+        }
+
+        async function descargarCertificado(id, curso) {
+            try {
+                const response = await fetch(`/joyeros/${id}/cursos/${encodeURIComponent(curso)}/certificado`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                if (response.ok) {
+                    const result = await response.json();
+                    alert('✅ ' + result.mensaje);
+                    
+                    const certificado = result.certificado;
+                    const certificadoInfo = `
+🎓 CERTIFICADO GENERADO:
+----------------------------
+Joyero: ${certificado.joyero}
+Curso: ${certificado.curso}
+Función: ${certificado.funcion}
+Fecha de inicio: ${certificado.fecha_inicio}
+Fecha de completación: ${certificado.fecha_completacion}
+Mensaje: ${certificado.mensaje}
+----------------------------
+El certificado ha sido registrado en el sistema.
+                    `;
+                    alert(certificadoInfo);
+                    
+                    // Recargar datos para actualizar estado
+                    cargarJoyeros();
+                    if (joyeroSeleccionado) {
+                        const joyeroActualizado = joyeros.find(j => j.id === joyeroSeleccionado.id);
+                        if (joyeroActualizado) {
+                            joyeroSeleccionado = joyeroActualizado;
+                            mostrarCursosTomados();
+                        }
+                    }
+                } else {
+                    const error = await response.json();
+                    alert('❌ ' + error.error);
+                }
+            } catch (error) {
+                alert('❌ Error de conexión: ' + error.message);
+            }
+        }
+
+        function seleccionarJoyero(id) {
+            const joyero = joyeros.find(j => j.id === id);
+            if (joyero) {
+                document.getElementById('id').value = joyero.id;
+                document.getElementById('nombre').value = joyero.nombre;
+                document.getElementById('apellido').value = joyero.apellido;
+                document.getElementById('sexo').value = joyero.sexo;
+                document.getElementById('edad').value = joyero.edad;
+                document.getElementById('funcion').value = joyero.funcion;
+                document.getElementById('fecha_ingreso').value = joyero.fecha_ingreso;
+                joyeroSeleccionado = joyero;
+                
+                document.getElementById('statusText').textContent = `Editando: ${joyero.nombre} ${joyero.apellido}`;
+                
+                // Cargar cursos según la función
+                cargarCursosPorFuncion(joyero.funcion);
+                // Mostrar cursos tomados
+                mostrarCursosTomados();
+            }
+        }
+
+        // BÚSQUEDA AVANZADA
+        function abrirBusqueda() {
+            document.getElementById('modalBusqueda').style.display = 'block';
+            document.getElementById('resultadosBody').innerHTML = '';
+            document.getElementById('resultadosCount').textContent = '0';
+        }
+
+        function cerrarBusqueda() {
+            document.getElementById('modalBusqueda').style.display = 'none';
+        }
+
+        function ejecutarBusqueda() {
+            const filtros = {
+                id: document.getElementById('buscarId').value,
+                nombre: document.getElementById('buscarNombre').value.toLowerCase(),
+                apellido: document.getElementById('buscarApellido').value.toLowerCase(),
+                sexo: document.getElementById('buscarSexo').value,
+                funcion: document.getElementById('buscarFuncion').value,
+                edadMin: document.getElementById('buscarEdadMin').value,
+                edadMax: document.getElementById('buscarEdadMax').value,
+                antiguedadMin: document.getElementById('buscarAntiguedadMin').value
+            };
+
+            resultadosBusqueda = joyeros.filter(joyero => {
+                if (filtros.id && joyero.id !== parseInt(filtros.id)) return false;
+                if (filtros.nombre && !joyero.nombre.toLowerCase().includes(filtros.nombre)) return false;
+                if (filtros.apellido && !joyero.apellido.toLowerCase().includes(filtros.apellido)) return false;
+                if (filtros.sexo && joyero.sexo !== filtros.sexo) return false;
+                if (filtros.funcion && joyero.funcion !== filtros.funcion) return false;
+                if (filtros.edadMin && joyero.edad < parseInt(filtros.edadMin)) return false;
+                if (filtros.edadMax && joyero.edad > parseInt(filtros.edadMax)) return false;
+                if (filtros.antiguedadMin && (joyero.antiguedad || 0) < parseInt(filtros.antiguedadMin)) return false;
+                return true;
+            });
+
+            mostrarResultadosBusqueda();
+        }
+
+        function mostrarResultadosBusqueda() {
+            const tbody = document.getElementById('resultadosBody');
+            const countElement = document.getElementById('resultadosCount');
+            
+            tbody.innerHTML = '';
+            countElement.textContent = resultadosBusqueda.length;
+
+            if (resultadosBusqueda.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="9" style="text-align: center; padding: 20px;">
+                            No se encontraron resultados con los filtros seleccionados
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            resultadosBusqueda.forEach(joyero => {
+                const cursosCount = joyero.cursos_tomados ? joyero.cursos_tomados.length : 0;
+                const tr = document.createElement('tr');
+                tr.onclick = () => {
+                    seleccionarJoyero(joyero.id);
+                    cerrarBusqueda();
+                };
+                tr.innerHTML = `
+                    <td>${joyero.id}</td>
+                    <td>${joyero.nombre}</td>
+                    <td>${joyero.apellido}</td>
+                    <td>${joyero.sexo}</td>
+                    <td>${joyero.edad}</td>
+                    <td>${joyero.funcion}</td>
+                    <td>${joyero.fecha_ingreso}</td>
+                    <td>${joyero.antiguedad || 0} años</td>
+                    <td>${cursosCount} cursos</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function descargarReporteCursos() {
+            // Mostrar mensaje de carga
+            document.getElementById('statusText').textContent = 'Generando reporte PDF...';
+            
+            // Crear enlace para descargar el reporte PDF
+            const link = document.createElement('a');
+            link.href = '/reporte/cursos';
+            link.target = '_blank';
+            link.download = 'reporte_cursos_banano_luxury.pdf';
+            
+            // Simular clic en el enlace
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            // Restaurar estado
+            setTimeout(() => {
+                document.getElementById('statusText').textContent = 'Reporte PDF generado correctamente';
+            }, 2000);
+        }
+
+        function limpiarBusqueda() {
+            document.getElementById('buscarId').value = '';
+            document.getElementById('buscarNombre').value = '';
+            document.getElementById('buscarApellido').value = '';
+            document.getElementById('buscarSexo').value = '';
+            document.getElementById('buscarFuncion').value = '';
+            document.getElementById('buscarEdadMin').value = '';
+            document.getElementById('buscarEdadMax').value = '';
+            document.getElementById('buscarAntiguedadMin').value = '';
+            
+            document.getElementById('resultadosBody').innerHTML = '';
+            document.getElementById('resultadosCount').textContent = '0';
+        }
+
+        // Funciones CRUD
+        async function guardarJoyero() {
+            const joyero = obtenerDatosFormulario();
+            if (!validarFormulario(joyero)) return;
+
+            try {
+                const response = await fetch('/joyeros', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(joyero)
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    alert('✅ ' + result.mensaje);
+                    limpiarFormulario();
+                    cargarJoyeros();
+                } else {
+                    const error = await response.json();
+                    alert('❌ Error: ' + error.error);
+                }
+            } catch (error) {
+                alert('❌ Error de conexión');
+            }
+        }
+
+        async function actualizarJoyero() {
+            if (!joyeroSeleccionado) {
+                alert('Selecciona un joyero para editar');
+                return;
+            }
+
+            const joyero = obtenerDatosFormulario();
+            if (!validarFormulario(joyero)) return;
+
+            try {
+                const response = await fetch(`/joyeros/${joyero.id}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(joyero)
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    alert('✅ ' + result.mensaje);
+                    limpiarFormulario();
+                    cargarJoyeros();
+                } else {
+                    const error = await response.json();
+                    alert('❌ Error: ' + error.error);
+                }
+            } catch (error) {
+                alert('❌ Error de conexión');
+            }
+        }
+
+        async function eliminarJoyero() {
+            const id = document.getElementById('id').value;
+            if (!id) {
+                alert('Ingresa un ID para eliminar');
+                return;
+            }
+
+            if (!confirm(`¿Estás seguro de eliminar al joyero con ID ${id}?`)) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`/joyeros/${id}`, {
+                    method: 'DELETE'
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    alert('✅ ' + result.mensaje);
+                    limpiarFormulario();
+                    cargarJoyeros();
+                } else {
+                    const error = await response.json();
+                    alert('❌ ' + error.error);
+                }
+            } catch (error) {
+                alert('❌ Error de conexión');
+            }
+        }
+
+        function obtenerDatosFormulario() {
+            return {
+                id: parseInt(document.getElementById('id').value),
+                nombre: document.getElementById('nombre').value,
+                apellido: document.getElementById('apellido').value,
+                sexo: document.getElementById('sexo').value,
+                edad: parseInt(document.getElementById('edad').value),
+                funcion: document.getElementById('funcion').value,
+                fecha_ingreso: document.getElementById('fecha_ingreso').value
+            };
+        }
+
+        function validarFormulario(joyero) {
+            if (!joyero.id || !joyero.nombre || !joyero.apellido || !joyero.sexo || 
+                !joyero.edad || !joyero.funcion || !joyero.fecha_ingreso) {
+                alert('❌ Completa todos los campos');
+                return false;
+            }
+            
+            if (joyero.edad < 18 || joyero.edad > 100) {
+                alert('❌ La edad debe estar entre 18 y 100 años');
+                return false;
+            }
+            
+            return true;
+        }
+
+        function limpiarFormulario() {
+            document.getElementById('id').value = '';
+            document.getElementById('nombre').value = '';
+            document.getElementById('apellido').value = '';
+            document.getElementById('sexo').value = '';
+            document.getElementById('edad').value = '';
+            document.getElementById('funcion').value = '';
+            document.getElementById('fecha_ingreso').value = '';
+            document.getElementById('cursosSection').style.display = 'none';
+            document.getElementById('cursosTomadosSection').style.display = 'none';
+            joyeroSeleccionado = null;
+            document.getElementById('statusText').textContent = 'Formulario listo para nuevo registro';
+        }
+
+        function mostrarLoading(mostrar) {
+            document.getElementById('loading').style.display = mostrar ? 'block' : 'none';
+        }
+
+        async function actualizarEstado() {
+            try {
+                const response = await fetch('/status');
+                const status = await response.json();
+                document.getElementById('statusText').textContent = status.status;
+            } catch (error) {
+                document.getElementById('statusText').textContent = 'Conectado';
+            }
+        }
+    </script>
+</body>
+</html>
